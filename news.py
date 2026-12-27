@@ -47,5 +47,9 @@ for f in fix:
     if when(f['kickoff_time']) != when(b['DateUtc']): moved[b['MatchNumber']] = f['kickoff_time'] or 0
 if len(players) < 400: raise SystemExit('Too few players, keeping the old file')
 out = {'at': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'), 'p': players, 'n': names, 'r': res, 'k': moved}
+try: old = json.load(open('data.json', encoding='utf8'))
+except (OSError, ValueError): old = {}
+age = dt.datetime.now(dt.timezone.utc) - when(old['at']) if old.get('at') else dt.timedelta(9)
+if age < dt.timedelta(hours=3) and all(json.loads(json.dumps(out[k])) == old.get(k) for k in 'pnrk'): print('Nothing new'); raise SystemExit
 with open('data.json', 'w', encoding='utf8', newline='\n') as h: json.dump(out, h, ensure_ascii=False, separators=(',', ':'))
 print(len(players), 'players,', len(res), 'results,', len(moved), 'moved kick-offs')

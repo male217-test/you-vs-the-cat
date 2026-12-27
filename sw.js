@@ -1,5 +1,5 @@
 /* Lets the game open without a connection. Match data from ESPN is never stored here. */
-const V='yvc-056bb515',FILES=['./','index.html','data.json','manifest.webmanifest','icon-180.png','icon-512.png'];
+const V='yvc-27f5ea56',FILES=['./','index.html','data.json','manifest.webmanifest','icon-180.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('yvc-')&&x!==V&&x!=='yvc-fonts').map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
